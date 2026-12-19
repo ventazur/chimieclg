@@ -14,6 +14,16 @@
         font-weight: 500;
     }
 
+    /* Safari iOS centre la valeur des champs date/heure : aligner a gauche */
+
+    #examen-form input {
+        text-align: left;
+    }
+
+    #examen-form input[type="time"]::-webkit-date-and-time-value {
+        text-align: left;
+    }
+
     #examen-resultats {
         background: #fcf1f1;
         border-radius: 8px;
