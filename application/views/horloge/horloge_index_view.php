@@ -6,6 +6,10 @@
  * ---------------------------------------------------------------------------- */ ?>
 
 <style>
+    #horloge.page-contenu {
+        padding-top: 10px;
+    }
+
     .horloge-item {
         display: flex;
         align-items: center;
@@ -60,8 +64,8 @@
     }
 </style>
 
-<div id="home" class="page-contenu">
-<div class="container mt-3">
+<div id="horloge" class="page-contenu">
+<div class="container">
 
     <div class="page-titre">Horloges</div>
 
@@ -115,4 +119,4 @@
     </div>
 
 </div> <!-- .container -->
-</div> <!-- #home -->
+</div> <!-- #horloge -->
