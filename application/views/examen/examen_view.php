@@ -71,7 +71,7 @@
 
                 <div class="mb-3">
                     <label for="examen-duree" class="form-label">Durée de l'évaluation (minutes)</label>
-                    <input type="number" class="form-control form-control-lg" id="examen-duree" min="1" max="1440" step="1" value="120" inputmode="numeric">
+                    <input type="number" class="form-control form-control-lg" id="examen-duree" min="1" max="1440" step="1" value="100" inputmode="numeric">
                 </div>
 
                 <div class="mb-3">
