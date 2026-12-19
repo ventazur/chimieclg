@@ -71,6 +71,15 @@
 
     <div id="horloge-items" class="mt-4 mb-3">
 
+        <a class="horloge-item" href="<?= base_url() . $this->current_controller . '/v/0'; ?>" style="border-left-color: #000">
+            <div class="horloge-item-dot" style="background: #000"></div>
+            <div class="horloge-item-texte">
+                <div class="horloge-item-nom">Version 0 — Heure seulement</div>
+                <div class="horloge-item-desc">Fond noir, grands chiffres, sans temps restant</div>
+            </div>
+            <i class="bi bi-chevron-right horloge-item-fleche"></i>
+        </a>
+
         <a class="horloge-item" href="<?= base_url() . $this->current_controller . '/v/1'; ?>" style="border-left-color: #d22630">
             <div class="horloge-item-dot" style="background: #d22630"></div>
             <div class="horloge-item-texte">

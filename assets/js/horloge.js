@@ -10,6 +10,9 @@
  * v2.3 precision accrue+
  * v2.4 ajout de polices dans une liste dynamique
  * v2.5 ajuster la taille de la police de l'horloge
+ * v2.6 modes d'affichage (si la page offre input[name=mode-affichage]) :
+ *      ordinaire, pseudo calme (deux-points et secondes pales),
+ *      calme (sans secondes, deux-points clignotants)
  *
  * ==================================================================== */
 
@@ -53,6 +56,12 @@ $(document).ready(function ()
     let policeActuelle = docCookies.getItem('police_actuelle') || CONFIG.policeDefaut;
     let tailleActuelle = Number(docCookies.getItem('taille_actuelle')) || CONFIG.tailleDefaut;
 
+    // Modes d'affichage : offerts seulement si la page contient le selecteur
+    const MODES = ['ordinaire', 'pseudo', 'calme'];
+    const modesDisponibles = $('input[name="mode-affichage"]').length > 0;
+    let modeAffichage = docCookies.getItem('mode_affichage');
+    if ( ! modesDisponibles || ! MODES.includes(modeAffichage)) modeAffichage = 'ordinaire';
+
     // Compensation du décalage serveur/local
     const epochInitial = Number($('#maintenant-epoch').text());
     if (epochInitial) {
@@ -81,21 +90,24 @@ $(document).ready(function ()
     $('#horloge-temps-minutes, #horloge-heure-fin-exact').css('font-family', policeActuelle);
     $('#range-taille').val(tailleActuelle);
     $('#label-taille').text(tailleActuelle);
+    $(`input[name="mode-affichage"][value="${modeAffichage}"]`).prop('checked', true);
 
     // --- Morph Logic ---
     function buildClock($el, initialStr)
     {
         $el.addClass('morph').empty();
 
-        ['h1', 'h2', 'colon', 'm1', 'm2', 'colon', 's1', 's2'].forEach(p => {
-            if (p === 'colon') {
-                $el.append('<div class="colon">:</div>');
+        ['h1', 'h2', 'colon-hm', 'm1', 'm2', 'colon-ms', 's1', 's2'].forEach(p => {
+            if (p.startsWith('colon')) {
+                $el.append(`<div class="colon ${p}">:</div>`);
             } else {
                 const $stack = $('<div class="stack">');
                 for (let i = 0; i <= 9; i++) $stack.append($('<span>').text(i));
-                $el.append($('<div class="digit">').append($stack));
+                $el.append($('<div class="digit">').addClass(p[0] === 's' ? 'digit-s' : '').append($stack));
             }
         });
+
+        appliquerModeAffichage();
 
         // Attend le prochain frame pour que le navigateur calcule les dimensions
         requestAnimationFrame(() => {
@@ -140,11 +152,28 @@ $(document).ready(function ()
         const timeStr        = new Date(tempsAfficheMs).toTimeString().split(' ')[0];
 
         setClock(timeStr);
+        clignoterDeuxPoints(new Date(tempsAfficheMs).getSeconds());
         $('#maintenant-epoch').text(Math.floor(maintenantMs / 1000));
         calculerDureeRestante();
 
         // Aligne le prochain tick sur la milliseconde 0 du temps serveur
         setTimeout(rafraichirTemps, 1000 - (maintenantMs % 1000));
+    }
+
+    // Mode calme : les deux-points restent allumes une seconde, puis
+    // eteints la seconde suivante (un cycle complet aux 2 secondes).
+    function clignoterDeuxPoints(secondes)
+    {
+        $('#horloge-heure .colon-hm').toggleClass('eteint', modeAffichage === 'calme' && secondes % 2 === 1);
+    }
+
+    function appliquerModeAffichage()
+    {
+        $('#horloge-heure')
+            .toggleClass('calme',  modeAffichage === 'calme')
+            .toggleClass('pseudo', modeAffichage === 'pseudo');
+
+        if (modeAffichage !== 'calme') $('#horloge-heure .colon-hm').removeClass('eteint');
     }
 
     function pingServeur()
@@ -169,6 +198,16 @@ $(document).ready(function ()
         $('#horloge-heure').css('font-family', policeActuelle);
         $('#horloge-temps-minutes, #horloge-heure-fin-exact').css('font-family', policeActuelle);
         docCookies.setItem('police_actuelle', policeActuelle, CONFIG.cookieExpire);
+    });
+
+    $('input[name="mode-affichage"]').on('change', function ()
+    {
+        modeAffichage = $(this).val();
+        appliquerModeAffichage();
+        docCookies.setItem('mode_affichage', modeAffichage, CONFIG.cookieExpire);
+
+        // Recalibrer les chiffres des secondes qui reapparaissent
+        setClock(new Date(obtenirTempsServeurActuel() + 50).toTimeString().split(' ')[0]);
     });
 
     $('#range-taille').on('input', function ()
