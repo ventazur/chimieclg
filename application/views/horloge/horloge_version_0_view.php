@@ -150,6 +150,27 @@
             opacity: 0.12;
         }
 
+        /* --- Mode pseudo calme 2 : secondes pales, plus petites et en exposant --- */
+
+        #horloge-heure.pseudo2 .colon-hm {
+            opacity: 1;
+        }
+
+        #horloge-heure.pseudo2 .colon-ms {
+            display: none;
+        }
+
+        #horloge-heure.pseudo2 .digit-s {
+            align-self: flex-start;
+            margin-top: 0.35em; /* Aligne le haut des secondes sur le haut des minutes */
+            font-size: 0.4em;
+            opacity: 0.12;
+        }
+
+        #horloge-heure.pseudo2 .colon-ms + .digit-s {
+            margin-left: 0.2em;
+        }
+
         /* --- Mode calme : sans secondes, deux-points clignotants --- */
 
         #horloge-heure.calme .colon-ms,
@@ -212,6 +233,9 @@
 
 							<input type="radio" class="btn-check" name="mode-affichage" id="mode-pseudo" value="pseudo">
 							<label class="btn btn-outline-secondary" for="mode-pseudo">Pseudo calme</label>
+
+							<input type="radio" class="btn-check" name="mode-affichage" id="mode-pseudo2" value="pseudo2">
+							<label class="btn btn-outline-secondary" for="mode-pseudo2">Pseudo calme<sup>2</sup></label>
 
 							<input type="radio" class="btn-check" name="mode-affichage" id="mode-calme" value="calme">
 							<label class="btn btn-outline-secondary" for="mode-calme">Calme</label>

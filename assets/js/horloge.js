@@ -12,6 +12,7 @@
  * v2.5 ajuster la taille de la police de l'horloge
  * v2.6 modes d'affichage (si la page offre input[name=mode-affichage]) :
  *      ordinaire, pseudo calme (deux-points et secondes pales),
+ *      pseudo calme 2 (secondes pales, plus petites et en exposant),
  *      calme (sans secondes, deux-points clignotants)
  *
  * ==================================================================== */
@@ -57,7 +58,7 @@ $(document).ready(function ()
     let tailleActuelle = Number(docCookies.getItem('taille_actuelle')) || CONFIG.tailleDefaut;
 
     // Modes d'affichage : offerts seulement si la page contient le selecteur
-    const MODES = ['ordinaire', 'pseudo', 'calme'];
+    const MODES = ['ordinaire', 'pseudo', 'pseudo2', 'calme'];
     const modesDisponibles = $('input[name="mode-affichage"]').length > 0;
     let modeAffichage = docCookies.getItem('mode_affichage');
     if ( ! modesDisponibles || ! MODES.includes(modeAffichage)) modeAffichage = 'ordinaire';
@@ -171,7 +172,8 @@ $(document).ready(function ()
     {
         $('#horloge-heure')
             .toggleClass('calme',  modeAffichage === 'calme')
-            .toggleClass('pseudo', modeAffichage === 'pseudo');
+            .toggleClass('pseudo', modeAffichage === 'pseudo')
+            .toggleClass('pseudo2', modeAffichage === 'pseudo2');
 
         if (modeAffichage !== 'calme') $('#horloge-heure .colon-hm').removeClass('eteint');
     }
